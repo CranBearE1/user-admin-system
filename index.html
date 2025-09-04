@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User/Admin System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, button { margin: 5px; padding: 5px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>User/Admin System</h1>
+
+    <div id="mainMenu">
+        <button onclick="showRegister()">Register User</button>
+        <button onclick="showLogin()">Login</button>
+        <button onclick="showAdminCreation()">Create Admin (Master Password)</button>
+    </div>
+
+    <div id="registerDiv" class="hidden">
+        <h2>Register User</h2>
+        <input id="regUsername" placeholder="Username"><br>
+        <input id="regPassword" type="password" placeholder="Password"><br>
+        <button onclick="registerUser(false)">Register</button>
+        <button onclick="showMain()">Back</button>
+        <div id="regMsg"></div>
+    </div>
+
+    <div id="loginDiv" class="hidden">
+        <h2>Login</h2>
+        <input id="loginUsername" placeholder="Username"><br>
+        <input id="loginPassword" type="password" placeholder="Password"><br>
+        <button onclick="loginUser()">Login</button>
+        <button onclick="showMain()">Back</button>
+        <div id="loginMsg"></div>
+    </div>
+
+    <div id="adminDiv" class="hidden">
+        <h2>Create Admin</h2>
+        <input id="adminMaster" type="password" placeholder="Master Password"><br>
+        <input id="adminUsername" placeholder="Admin Username"><br>
+        <input id="adminPassword" type="password" placeholder="Admin Password"><br>
+        <button onclick="registerUser(true)">Create Admin</button>
+        <button onclick="showMain()">Back</button>
+        <div id="adminMsg"></div>
+    </div>
+
+    <div id="adminMenuDiv" class="hidden">
+        <h2>Admin Menu</h2>
+        <button onclick="viewUsers()">View Users</button>
+        <button onclick="deleteUser()">Delete User</button>
+        <button onclick="changeUserPassword()">Change User Password</button>
+        <button onclick="logout()">Logout</button>
+        <div id="adminOutput"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
